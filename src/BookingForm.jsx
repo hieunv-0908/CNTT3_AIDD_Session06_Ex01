@@ -65,9 +65,9 @@ export default function BookingForm({prefill}) {
     <section aria-labelledby="booking-heading">
       <h1 id="booking-heading" className="page-title">Đặt phòng</h1>
       <form className="card form-card" onSubmit={submit}>
-        <label className="form-field">
+        <label className="form-field" htmlFor="booking-room">
           <span>Phòng</span>
-          <select {...field('roomId')}>
+          <select id="booking-room" name="roomId" {...field('roomId')}>
             {rooms.map((room) => (
               <option key={room.id} value={String(room.id)}>
                 {room.name}
@@ -75,22 +75,22 @@ export default function BookingForm({prefill}) {
             ))}
           </select>
         </label>
-        <label className="form-field">
+        <label className="form-field" htmlFor="booking-title">
           <span>Nội dung</span>
-          <input type="text" placeholder="Nhập nội dung cuộc họp" {...field('title')} />
+          <input id="booking-title" name="title" type="text" placeholder="Nhập nội dung cuộc họp" {...field('title')} />
         </label>
-        <label className="form-field">
+        <label className="form-field" htmlFor="booking-date">
           <span>Ngày ({formatDateVN(form.date)})</span>
-          <input type="date" {...field('date')} />
+          <input id="booking-date" name="date" type="date" {...field('date')} />
         </label>
         <div className="time-row">
-          <label className="form-field">
+          <label className="form-field" htmlFor="booking-start">
             <span>Từ</span>
-            <input type="time" {...field('startTime')} />
+            <input id="booking-start" name="startTime" type="time" {...field('startTime')} />
           </label>
-          <label className="form-field">
+          <label className="form-field" htmlFor="booking-end">
             <span>Đến</span>
-            <input type="time" {...field('endTime')} />
+            <input id="booking-end" name="endTime" type="time" {...field('endTime')} />
           </label>
         </div>
         <div className="form-actions">

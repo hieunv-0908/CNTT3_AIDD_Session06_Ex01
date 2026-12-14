@@ -59,7 +59,7 @@ body {
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 18px 2px 16px;
+  padding: 6px 2px;
   font: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -296,7 +296,8 @@ body {
   font-weight: 500;
 }
 
-.form-message.success {
+.form-message.success,
+.status-banner.success {
   color: #065f46;
 }
 
@@ -365,7 +366,7 @@ body {
   }
 
   .nav-item {
-    padding: 10px 2px 12px;
+    padding: 6px 2px;
   }
 
   .page-container {

@@ -25,7 +25,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const switchTab = (tabId) => {
+  const switchTab = (tabId, {keepPrefill = false} = {}) => {
+    if (!keepPrefill) {
+      setBookingPrefill(null);
+    }
     setActiveTab(tabId);
     const target = TABS.find((tab) => tab.id === tabId);
     if (target && window.location.hash !== target.hash) {
@@ -35,7 +38,7 @@ export default function App() {
 
   const handleBookRoom = (roomId, date) => {
     setBookingPrefill({roomId, date, timestamp: Date.now()});
-    switchTab('book');
+    switchTab('book', {keepPrefill: true});
   };
 
   return (

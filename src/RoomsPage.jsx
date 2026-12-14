@@ -52,9 +52,11 @@ export default function RoomsPage({onSelectRoom}) {
       <h1 id="rooms-heading" className="page-title">Phòng họp</h1>
 
       <div className="toolbar">
-        <label className="date-pill">
+        <label className="date-pill" htmlFor="rooms-date">
           <span>Ngày: {formatDateVN(selectedDate)}</span>
           <input
+            id="rooms-date"
+            name="selectedDate"
             type="date"
             aria-label="Chọn ngày xem phòng"
             value={selectedDate}

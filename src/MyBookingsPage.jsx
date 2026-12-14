@@ -7,6 +7,7 @@ export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
   const [pendingCancel, setPendingCancel] = useState(null);
   const [cancelling, setCancelling] = useState(false);
 
@@ -31,6 +32,7 @@ export default function MyBookingsPage() {
     if (!pendingCancel) return;
     setCancelling(true);
     setError('');
+    setStatusMessage('');
     try {
       const response = await fetch(`/api/bookings/${pendingCancel.id}/cancel`, {
         method: 'PATCH',
@@ -42,6 +44,7 @@ export default function MyBookingsPage() {
         setBookings((current) =>
           current.map((item) => (item.id === pendingCancel.id ? result.booking : item)),
         );
+        setStatusMessage('Đã hủy lịch đặt phòng');
         setPendingCancel(null);
       }
     } catch {
@@ -56,6 +59,7 @@ export default function MyBookingsPage() {
       <h1 id="my-bookings-heading" className="page-title">Lịch của tôi</h1>
 
       {error && <p className="status-banner error" role="alert">{error}</p>}
+      {statusMessage && <p className="status-banner success" role="status">{statusMessage}</p>}
 
       {!loading && !error && bookings.length === 0 && (
         <div className="card empty-card">
